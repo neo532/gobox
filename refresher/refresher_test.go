@@ -14,10 +14,10 @@ type mockContent struct {
 	counter int
 }
 
-func (m *mockContent) GetByVersion(c context.Context, ns types.Namespace, dv types.DataVersion) (r map[string]any, maxDv types.DataVersion, err error) {
+func (m *mockContent) GetByVersion(c context.Context, dv types.DataVersion, ns types.Namespace) (r map[string]int, maxDv types.DataVersion, err error) {
 	m.counter++
 	maxDv = types.DataVersion(m.counter)
-	r = map[string]any{
+	r = map[string]int{
 		"key1": m.counter,
 	}
 	return
@@ -37,12 +37,15 @@ func (m *mockObject) Get(key string) int {
 }
 
 func TestRefreshAuto(t *testing.T) {
-	ns := types.Namespace("test_ns")
+
 	mc := &mockContent{}
 	mo := &mockObject{}
+	opts := []Option{
+		// WithNamespace(types.Namespace("test_ns")),
+		WithRefreshDuration(1 * time.Second),
+	}
 
-	rf := New(ns, mc, mo)
-	rf.refreshDuration = 1 * time.Millisecond
+	rf := New(mc, mo, opts...)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

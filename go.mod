@@ -1,7 +1,5 @@
 module github.com/neo532/gobox
 
-go 1.23.3
+go 1.25.0
 
-require github.com/neo532/gokit v1.0.36
-
-require github.com/google/uuid v1.4.0 // indirect
+require github.com/neo532/gokit v1.0.48
