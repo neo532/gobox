@@ -4,12 +4,19 @@ package appconfig
 type Struct struct {
 	Map  []*StructMapItem  `json:"map"`
 	List []*StructListItem `json:"list"`
+
+	Seed SeedType `json:"seed,omitempty"`
+
+	TimeBegin bool `json:"tBegin,omitempty"`
+	TimeEnd   bool `json:"tEnd,omitempty"`
+	Version   bool `json:"ver,omitempty"`
 }
 
 type StructType string
 
 const (
 	StructTypeOptions StructType = "options"
+	StructTypeSimple  StructType = "simple"
 )
 
 type StructItem struct {
@@ -27,12 +34,10 @@ type StructItem struct {
 
 type StructMapItem struct {
 	*StructItem
-
-	Seed string `json:"seed,omitempty"`
 }
 
 type StructListItem struct {
 	*StructItem
 
-	Unique bool `json:"unique"`
+	Unique bool `json:"unique,omitempty"`
 }

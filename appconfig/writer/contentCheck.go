@@ -22,6 +22,7 @@ func (w *Writer) CheckAndFilterContent(c context.Context, stu *ac.Struct, conten
 	cnt = &ac.Content{
 		Map:  make(map[string]*ac.Value, len(stu.Map)),
 		List: make([]*ac.Item, 0, len(stu.List)),
+		Seed: stu.Seed,
 	}
 	var val *ac.Value
 	var ok bool
@@ -60,7 +61,7 @@ func (w *Writer) CheckAndFilterContent(c context.Context, stu *ac.Struct, conten
 	}
 	for _, row := range content.List {
 
-		if content.Seed != "" {
+		if stu.Seed != "" {
 			if row.Weight == 0 {
 				err = errorx.New("Empty weight")
 				return
